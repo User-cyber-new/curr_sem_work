@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Освещение — МебКух</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link th:href="@{/css/style.css}" rel="stylesheet"/>
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<div class="container">
+    <div class="breadcrumbs">
+        <a href="/">Главная</a> <span>›</span>
+        <a href="/catalog">Каталог</a> <span>›</span>
+        Освещение
+    </div>
+
+    <div class="page-title-section">
+        <h1>Освещение <small>для кухни и дома</small></h1>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero" style="min-height:300px;background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);">
+        <div class="hero-overlay" style="background:linear-gradient(90deg,rgba(15,52,96,0.9) 0%,rgba(22,33,62,0.6) 50%,transparent 100%);"></div>
+        <div class="hero-content">
+            <h1 style="font-size:2.2rem;">Освещение, которое <span>преображает пространство</span></h1>
+            <p>Люстры, светильники, LED-подсветка — создайте уютную атмосферу на кухне</p>
+            <div class="hero-actions">
+                <a href="#products" class="btn btn-primary">Выбрать светильник</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter -->
+    <div class="filter-bar">
+        <button class="filter-chip active">Все</button>
+        <button class="filter-chip">Люстры</button>
+        <button class="filter-chip">Трековые</button>
+        <button class="filter-chip">LED-подсветка</button>
+        <button class="filter-chip">Бра</button>
+        <button class="filter-chip">Точечные</button>
+        <button class="filter-chip">До 3 000 ₽</button>
+        <button class="filter-chip">До 10 000 ₽</button>
+    </div>
+
+    <!-- Categories -->
+    <section class="categories-section" style="padding-top:24px;">
+        <div class="categories-grid">
+            <a href="#" class="category-card fade-in">
+                <div class="cat-icon">💡</div>
+                <h3>Люстры подвесные</h3>
+                <p>156 товаров</p>
+            </a>
+            <a href="#" class="category-card fade-in">
+                <div class="cat-icon">🔦</div>
+                <h3>Трековые системы</h3>
+                <p>89 товаров</p>
+            </a>
+            <a href="#" class="category-card fade-in">
+                <div class="cat-icon">🌟</div>
+                <h3>LED-подсветка</h3>
+                <p>234 товара</p>
+            </a>
+        </div>
+        <div class="small-categories">
+            <a href="#" class="small-cat fade-in">
+                <div class="sc-icon">🕯️</div>
+                <span>Бра настенные</span>
+            </a>
+            <a href="#" class="small-cat fade-in">
+                <div class="sc-icon">🔵</div>
+                <span>Точечные встраиваемые</span>
+            </a>
+            <a href="#" class="small-cat fade-in">
+                <div class="sc-icon">💫</div>
+                <span>LED-ленты</span>
+            </a>
+            <a href="#" class="small-cat fade-in">
+                <div class="sc-icon">💡</div>
+                <span>Лампочки</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="products-section">
+        <div class="section-header">
+            <h2 class="section-title">Светильники и люстры</h2>
+        </div>
+        <div class="products-grid">
+            <!-- 1 -->
+            <div class="product-card fade-in">
+                <div class="product-badge"><span class="badge-hit">Хит</span></div>
+                <button class="product-favorite">🤍</button>
+                <div class="product-img" style="font-size:3.5rem;">💡</div>
+                <div class="product-body">
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-count">(128)</span>
+                    </div>
+                    <div class="product-title">Люстра подвесная LED «Кристалл», 3 режима света, хром</div>
+                    <div class="product-pricing">
+                        <span class="product-price">4 990 ₽</span>
+                        <span class="product-old-price">6 490 ₽</span>
+                        <span class="product-discount">-23%</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-sm btn-add-cart">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            <!-- 2 -->
+            <div class="product-card fade-in">
+                <div class="product-badge"><span class="badge-new">Новинка</span></div>
+                <button class="product-favorite">🤍</button>
+                <div class="product-img" style="font-size:3.5rem;">🔦</div>
+                <div class="product-body">
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <span class="rating-count">(64)</span>
+                    </div>
+                    <div class="product-title">Трековый светильник «Лайн» на 4 лампы, чёрный, поворотный</div>
+                    <div class="product-pricing">
+                        <span class="product-price">7 250 ₽</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-sm btn-add-cart">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            <!-- 3 -->
+            <div class="product-card fade-in">
+                <div class="product-badge"><span class="badge-sale">Акция</span></div>
+                <button class="product-favorite">🤍</button>
+                <div class="product-img" style="font-size:3.5rem;">🌟</div>
+                <div class="product-body">
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-count">(89)</span>
+                    </div>
+                    <div class="product-title">LED-подсветка для рабочей зоны, сенсорная, 60 см, тёплый свет</div>
+                    <div class="product-pricing">
+                        <span class="product-price">1 890 ₽</span>
+                        <span class="product-old-price">2 790 ₽</span>
+                        <span class="product-discount">-32%</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-sm btn-add-cart">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            <!-- 4 -->
+            <div class="product-card fade-in">
+                <button class="product-favorite">🤍</button>
+                <div class="product-img" style="font-size:3.5rem;">🕯️</div>
+                <div class="product-body">
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <span class="rating-count">(42)</span>
+                    </div>
+                    <div class="product-title">Бра настенное «Минимал» для кухни, лампа E27, белый</div>
+                    <div class="product-pricing">
+                        <span class="product-price">2 450 ₽</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-sm btn-add-cart">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            <!-- 5 -->
+            <div class="product-card fade-in">
+                <div class="product-badge"><span class="badge-hit">Хит</span></div>
+                <button class="product-favorite">🤍</button>
+                <div class="product-img" style="font-size:3.5rem;">🔵</div>
+                <div class="product-body">
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-count">(201)</span>
+                    </div>
+                    <div class="product-title">Точечный светильник GX53 встраиваемый, матовый никель</div>
+                    <div class="product-pricing">
+                        <span class="product-price">390 ₽</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-sm btn-add-cart">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            <!-- 6 -->
+            <div class="product-card fade-in">
+                <div class="product-badge"><span class="badge-sale">-40%</span></div>
+                <button class="product-favorite">🤍</button>
+                <div class="product-img" style="font-size:3.5rem;">💫</div>
+                <div class="product-body">
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <span class="rating-count">(77)</span>
+                    </div>
+                    <div class="product-title">LED-лента 5 м, многоцветная RGB, пульт управления</div>
+                    <div class="product-pricing">
+                        <span class="product-price">1 190 ₽</span>
+                        <span class="product-old-price">1 990 ₽</span>
+                        <span class="product-discount">-40%</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-sm btn-add-cart">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            <!-- 7 -->
+            <div class="product-card fade-in">
+                <div class="product-badge"><span class="badge-new">Новинка</span></div>
+                <button class="product-favorite">🤍</button>
+                <div class="product-img" style="font-size:3.5rem;">🪩</div>
+                <div class="product-body">
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-count">(31)</span>
+                    </div>
+                    <div class="product-title">Люстра потолочная «Галактика», LED диммируемая, 60 см</div>
+                    <div class="product-pricing">
+                        <span class="product-price">12 900 ₽</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-sm btn-add-cart">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            <!-- 8 -->
+            <div class="product-card fade-in">
+                <button class="product-favorite">🤍</button>
+                <div class="product-img" style="font-size:3.5rem;">🏮</div>
+                <div class="product-body">
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <span class="rating-count">(55)</span>
+                    </div>
+                    <div class="product-title">Подвес «Лофт» на 3 плафона, чёрный/медь, E27</div>
+                    <div class="product-pricing">
+                        <span class="product-price">5 640 ₽</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-sm btn-add-cart">В корзину</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo -->
+    <div class="promo-banner fade-in" style="background:linear-gradient(135deg,#0f3460,#16213e);">
+        <div class="promo-content">
+            <h2>Подберём освещение<br/>под ваш интерьер</h2>
+            <p>Консультация дизайнера бесплатно. Подберём идеальное сочетание света для вашей кухни</p>
+            <a href="/contacts" class="btn btn-primary">Получить консультацию</a>
+        </div>
+        <div class="promo-image">
+            <div class="emoji-placeholder">💡</div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+<button class="scroll-top">↑</button>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>
+

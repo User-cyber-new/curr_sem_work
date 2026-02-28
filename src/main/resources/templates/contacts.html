@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Контакты — МебКух</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link th:href="@{/css/style.css}" rel="stylesheet"/>
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<div class="container">
+    <div class="breadcrumbs">
+        <a href="/">Главная</a> <span>›</span> Контакты
+    </div>
+
+    <div class="page-title-section">
+        <h1>Контакты <small>свяжитесь с нами</small></h1>
+    </div>
+
+    <section class="contacts-section">
+        <div class="contacts-grid">
+            <!-- Contact Form -->
+            <div class="contact-form fade-in">
+                <h3>Напишите нам</h3>
+                <form onsubmit="event.preventDefault(); alert('Спасибо! Мы свяжемся с вами в ближайшее время.')">
+                    <div class="form-group">
+                        <label>Ваше имя</label>
+                        <input type="text" placeholder="Иван Иванов" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон</label>
+                        <input type="tel" placeholder="+7 (999) 123-45-67" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="example@mail.ru"/>
+                    </div>
+                    <div class="form-group">
+                        <label>Сообщение</label>
+                        <textarea placeholder="Расскажите, что вас интересует..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;">Отправить заявку</button>
+                </form>
+            </div>
+
+            <!-- Contact Info -->
+            <div>
+                <div class="contact-info-list">
+                    <div class="contact-info-item fade-in">
+                        <div class="ci-icon">📞</div>
+                        <div>
+                            <h4>Телефон</h4>
+                            <p><a href="tel:+78001234567">8 (800) 123-45-67</a><br/>Бесплатно по России</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item fade-in">
+                        <div class="ci-icon">✉️</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p><a href="mailto:info@mebkuch.ru">info@mebkuch.ru</a><br/>Ответим в течение 2 часов</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item fade-in">
+                        <div class="ci-icon">📍</div>
+                        <div>
+                            <h4>Адрес шоурума</h4>
+                            <p>г. Москва, ул. Мебельная, д. 42<br/>ТЦ «Домашний», 2 этаж</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item fade-in">
+                        <div class="ci-icon">🕐</div>
+                        <div>
+                            <h4>Режим работы</h4>
+                            <p>Пн — Пт: 9:00 — 21:00<br/>Сб — Вс: 10:00 — 20:00</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item fade-in">
+                        <div class="ci-icon">💬</div>
+                        <div>
+                            <h4>Мессенджеры</h4>
+                            <p>WhatsApp, Telegram<br/>+7 (999) 123-45-67</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-placeholder fade-in">📍🗺️</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ / Additional Info -->
+    <section class="advantages-section" style="padding-top:0;">
+        <div class="section-header">
+            <h2 class="section-title">Частые вопросы</h2>
+        </div>
+        <div class="advantages-grid">
+            <div class="advantage-card fade-in">
+                <div class="advantage-icon">🚚</div>
+                <h4>Как осуществляется доставка?</h4>
+                <p>Доставляем по Москве за 1-2 дня, по России от 3 дней. Подъём на этаж включён</p>
+            </div>
+            <div class="advantage-card fade-in">
+                <div class="advantage-icon">💳</div>
+                <h4>Какие способы оплаты?</h4>
+                <p>Наличные, карты, онлайн-оплата, рассрочка 0% на 12 месяцев</p>
+            </div>
+            <div class="advantage-card fade-in">
+                <div class="advantage-icon">📐</div>
+                <h4>Замер действительно бесплатный?</h4>
+                <p>Да! Замерщик приедет бесплатно и составит точный план вашей кухни</p>
+            </div>
+            <div class="advantage-card fade-in">
+                <div class="advantage-icon">🔄</div>
+                <h4>Можно ли вернуть товар?</h4>
+                <p>Возврат в течение 14 дней. Для кухонь на заказ — гарантия качества 5 лет</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+<button class="scroll-top">↑</button>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>
+

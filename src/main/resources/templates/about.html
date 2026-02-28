@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>О компании — МебКух</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link th:href="@{/css/style.css}" rel="stylesheet"/>
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<div class="container">
+    <div class="breadcrumbs">
+        <a href="/">Главная</a> <span>›</span> О компании
+    </div>
+
+    <div class="page-title-section">
+        <h1>О компании <small>МебКух</small></h1>
+    </div>
+
+    <!-- About -->
+    <section class="about-section">
+        <div class="about-grid">
+            <div class="about-content">
+                <h2>Мы создаём кухни мечты уже более 10 лет</h2>
+                <p>МебКух — это команда профессионалов, которые помогают людям создавать идеальные кухонные пространства. Мы предлагаем полный цикл услуг: от дизайн-проекта до установки и подключения техники.</p>
+                <p>Наша миссия — сделать качественную кухонную мебель и освещение доступными каждому. Мы работаем напрямую с производителями, поэтому предлагаем лучшие цены без посредников.</p>
+                <div class="about-stats">
+                    <div class="stat-item fade-in">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">лет на рынке</div>
+                    </div>
+                    <div class="stat-item fade-in">
+                        <div class="stat-number">15 000+</div>
+                        <div class="stat-label">установленных кухонь</div>
+                    </div>
+                    <div class="stat-item fade-in">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">довольных клиентов</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image fade-in">🏭</div>
+        </div>
+    </section>
+
+    <!-- Advantages -->
+    <section class="advantages-section">
+        <div class="section-header">
+            <h2 class="section-title">Наши преимущества</h2>
+        </div>
+        <div class="advantages-grid">
+            <div class="advantage-card fade-in">
+                <div class="advantage-icon">🏭</div>
+                <h4>Собственное производство</h4>
+                <p>Современное оборудование и контроль качества на каждом этапе</p>
+            </div>
+            <div class="advantage-card fade-in">
+                <div class="advantage-icon">📐</div>
+                <h4>Бесплатный дизайн</h4>
+                <p>3D-визуализация вашей кухни до начала производства</p>
+            </div>
+            <div class="advantage-card fade-in">
+                <div class="advantage-icon">🔧</div>
+                <h4>Профессиональный монтаж</h4>
+                <p>Опытные мастера установят кухню аккуратно и быстро</p>
+            </div>
+            <div class="advantage-card fade-in">
+                <div class="advantage-icon">🤝</div>
+                <h4>Персональный менеджер</h4>
+                <p>Индивидуальный подход и сопровождение на всех этапах</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team / Process -->
+    <section class="collections-section">
+        <div class="section-header">
+            <h2 class="section-title">Как мы работаем</h2>
+        </div>
+        <div class="advantages-grid">
+            <div class="advantage-card fade-in">
+                <div class="advantage-icon" style="background:var(--primary);color:var(--white);font-size:1.5rem;font-weight:800;">1</div>
+                <h4>Консультация</h4>
+                <p>Обсудим ваши пожелания, бюджет и сроки. Ответим на все вопросы</p>
+            </div>
+            <div class="advantage-card fade-in">
+                <div class="advantage-icon" style="background:var(--primary);color:var(--white);font-size:1.5rem;font-weight:800;">2</div>
+                <h4>Замер и проект</h4>
+                <p>Замерщик приедет бесплатно. Создадим 3D-проект вашей кухни</p>
+            </div>
+            <div class="advantage-card fade-in">
+                <div class="advantage-icon" style="background:var(--primary);color:var(--white);font-size:1.5rem;font-weight:800;">3</div>
+                <h4>Производство</h4>
+                <p>Изготовим кухню на современном оборудовании за 14-21 день</p>
+            </div>
+            <div class="advantage-card fade-in">
+                <div class="advantage-icon" style="background:var(--primary);color:var(--white);font-size:1.5rem;font-weight:800;">4</div>
+                <h4>Доставка и монтаж</h4>
+                <p>Доставим, установим и подключим технику. Наведём порядок!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="promo-banner fade-in" style="margin-bottom:60px;">
+        <div class="promo-content">
+            <h2>Готовы начать?<br/>Закажите бесплатный замер!</h2>
+            <p>Наш специалист приедет в удобное время, сделает замеры и поможет выбрать идеальную кухню</p>
+            <a href="/contacts" class="btn btn-primary">Заказать замер</a>
+        </div>
+        <div class="promo-image">
+            <div class="emoji-placeholder">🏠</div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+<button class="scroll-top">↑</button>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>
+

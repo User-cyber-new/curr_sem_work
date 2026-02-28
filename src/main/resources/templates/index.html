@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>МебКух — Кухни и освещение по выгодным ценам</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link th:href="@{/css/style.css}" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- Header -->
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<!-- Hero Section -->
+<div class="container">
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Кухни под ваши<br/>размеры <span>быстро и выгодно</span></h1>
+            <p>Более 500 коллекций кухонь и 1000 вариантов освещения. Бесплатный дизайн-проект и замер.</p>
+            <div class="hero-actions">
+                <a href="/kitchens" class="btn btn-primary">Выбрать кухню</a>
+                <a href="/lighting" class="btn btn-outline">Освещение →</a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Categories -->
+<section class="categories-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Каталог <small>популярные категории</small></h2>
+            <a href="/catalog" class="section-link">Весь каталог →</a>
+        </div>
+        <div class="categories-grid">
+            <a href="/kitchens" class="category-card fade-in">
+                <div class="cat-icon">🍳</div>
+                <h3>Мебель для кухни</h3>
+                <p>от 15 000 ₽</p>
+            </a>
+            <a href="/lighting" class="category-card fade-in">
+                <div class="cat-icon">💡</div>
+                <h3>Освещение</h3>
+                <p>от 990 ₽</p>
+            </a>
+            <a href="#" class="category-card fade-in">
+                <div class="cat-icon">🪑</div>
+                <h3>Столешницы и панели</h3>
+                <p>от 3 500 ₽</p>
+            </a>
+        </div>
+        <div class="small-categories">
+            <a href="#" class="small-cat fade-in">
+                <div class="sc-icon">🪑</div>
+                <span>Столы и стулья</span>
+            </a>
+            <a href="#" class="small-cat fade-in">
+                <div class="sc-icon">🚰</div>
+                <span>Мойки</span>
+            </a>
+            <a href="#" class="small-cat fade-in">
+                <div class="sc-icon">🔥</div>
+                <span>Варочные панели</span>
+            </a>
+            <a href="#" class="small-cat fade-in">
+                <div class="sc-icon">🫖</div>
+                <span>Бытовая техника</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Kitchen Collections -->
+<section class="collections-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Коллекции кухонь <small>лучший выбор для вашего дома</small></h2>
+            <a href="/kitchens" class="section-link">Все коллекции →</a>
+        </div>
+        <div class="collections-grid">
+            <div class="collection-card fade-in">
+                <div class="collection-img" style="background:linear-gradient(135deg,#F5F0EB,#EDE5DB);display:flex;align-items:center;justify-content:center;font-size:4rem;">🏡</div>
+                <div class="collection-info">
+                    <h3>Классика «Бьянка»</h3>
+                    <p class="collection-price">от <strong>30 569 ₽</strong></p>
+                </div>
+            </div>
+            <div class="collection-card fade-in">
+                <div class="collection-img" style="background:linear-gradient(135deg,#E8E8E8,#D5D5D5);display:flex;align-items:center;justify-content:center;font-size:4rem;">🏢</div>
+                <div class="collection-info">
+                    <h3>Модерн «Стелла»</h3>
+                    <p class="collection-price">от <strong>41 655 ₽</strong></p>
+                </div>
+            </div>
+            <div class="collection-card fade-in">
+                <div class="collection-img" style="background:linear-gradient(135deg,#F5EDE0,#E8DDD0);display:flex;align-items:center;justify-content:center;font-size:4rem;">✨</div>
+                <div class="collection-info">
+                    <h3>Премиум «Аврора»</h3>
+                    <p class="collection-price">от <strong>23 482 ₽</strong></p>
+                </div>
+            </div>
+            <div class="collection-card fade-in">
+                <div class="collection-img" style="background:linear-gradient(135deg,#2C2C2C,#3D3D3D);display:flex;align-items:center;justify-content:center;font-size:4rem;">🖤</div>
+                <div class="collection-info">
+                    <h3>Лофт «Нуар»</h3>
+                    <p class="collection-price">от <strong>35 200 ₽</strong></p>
+                </div>
+            </div>
+            <div class="collection-card fade-in">
+                <div class="collection-img" style="background:linear-gradient(135deg,#3A3A3A,#4D4D4D);display:flex;align-items:center;justify-content:center;font-size:4rem;">🪨</div>
+                <div class="collection-info">
+                    <h3>Индустриальная «Гранит»</h3>
+                    <p class="collection-price">от <strong>48 900 ₽</strong></p>
+                </div>
+            </div>
+            <div class="collection-card fade-in">
+                <div class="collection-img" style="background:linear-gradient(135deg,#C5D5C0,#B0C4AA);display:flex;align-items:center;justify-content:center;font-size:4rem;">🌿</div>
+                <div class="collection-info">
+                    <h3>Прованс «Оливия»</h3>
+                    <p class="collection-price">от <strong>27 350 ₽</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Promo Banner -->
+<div class="container">
+    <div class="promo-banner fade-in">
+        <div class="promo-content">
+            <h2>Бесплатный дизайн-проект<br/>вашей кухни</h2>
+            <p>Профессиональный 3D-дизайн с учётом ваших размеров и пожеланий. Замер бесплатно!</p>
+            <a href="/contacts" class="btn btn-primary">Заказать проект</a>
+        </div>
+        <div class="promo-image">
+            <div class="emoji-placeholder">📐</div>
+        </div>
+    </div>
+</div>
+
+<!-- Popular Products - Lighting -->
+<section class="products-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Хиты продаж <small>освещение для кухни</small></h2>
+            <a href="/lighting" class="section-link">Все товары →</a>
+        </div>
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card fade-in">
+                <div class="product-badge">
+                    <span class="badge-hit">Хит</span>
+                </div>
+                <button class="product-favorite">🤍</button>
+                <div class="product-img" style="font-size:3.5rem;">💡</div>
+                <div class="product-body">
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-count">(128)</span>
+                    </div>
+                    <div class="product-title">Люстра подвесная LED «Кристалл» для кухни, 3 режима света</div>
+                    <div class="product-pricing">
+                        <span class="product-price">4 990 ₽</span>
+                        <span class="product-old-price">6 490 ₽</span>
+                        <span class="product-discount">-23%</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-sm btn-add-cart">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 2 -->
+            <div class="product-card fade-in">
+                <div class="product-badge">
+                    <span class="badge-new">Новинка</span>
+                </div>
+                <button class="product-favorite">🤍</button>
+                <div class="product-img" style="font-size:3.5rem;">🔦</div>
+                <div class="product-body">
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <span class="rating-count">(64)</span>
+                    </div>
+                    <div class="product-title">Трековый светильник «Лайн» на 4 лампы, поворотный</div>
+                    <div class="product-pricing">
+                        <span class="product-price">7 250 ₽</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-sm btn-add-cart">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 3 -->
+            <div class="product-card fade-in">
+                <div class="product-badge">
+                    <span class="badge-sale">Акция</span>
+                </div>
+                <button class="product-favorite">🤍</button>
+                <div class="product-img" style="font-size:3.5rem;">🌟</div>
+                <div class="product-body">
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-count">(89)</span>
+                    </div>
+                    <div class="product-title">Подсветка LED для рабочей зоны кухни, сенсорная, 60 см</div>
+                    <div class="product-pricing">
+                        <span class="product-price">1 890 ₽</span>
+                        <span class="product-old-price">2 790 ₽</span>
+                        <span class="product-discount">-32%</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-sm btn-add-cart">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 4 -->
+            <div class="product-card fade-in">
+                <button class="product-favorite">🤍</button>
+                <div class="product-img" style="font-size:3.5rem;">🕯️</div>
+                <div class="product-body">
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <span class="rating-count">(42)</span>
+                    </div>
+                    <div class="product-title">Бра настенное «Минимал» для кухни, лампа E27</div>
+                    <div class="product-pricing">
+                        <span class="product-price">2 450 ₽</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-sm btn-add-cart">В корзину</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Advantages -->
+<section class="advantages-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Почему выбирают нас</h2>
+        </div>
+        <div class="advantages-grid">
+            <div class="advantage-card fade-in">
+                <div class="advantage-icon">🚚</div>
+                <h4>Быстрая доставка</h4>
+                <p>Доставим по Москве за 1-2 дня. По России — от 3 дней</p>
+            </div>
+            <div class="advantage-card fade-in">
+                <div class="advantage-icon">📐</div>
+                <h4>Бесплатный замер</h4>
+                <p>Замерщик приедет бесплатно и составит точный план</p>
+            </div>
+            <div class="advantage-card fade-in">
+                <div class="advantage-icon">🛡️</div>
+                <h4>Гарантия 5 лет</h4>
+                <p>Расширенная гарантия на всю кухонную мебель</p>
+            </div>
+            <div class="advantage-card fade-in">
+                <div class="advantage-icon">💰</div>
+                <h4>Рассрочка 0%</h4>
+                <p>Оформите рассрочку без переплат на 12 месяцев</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Reviews -->
+<section class="reviews-section">
+    <div class="reviews-inner">
+        <div class="section-header">
+            <h2 class="section-title">Отзывы наших клиентов</h2>
+            <a href="#" class="section-link">Все отзывы →</a>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card fade-in">
+                <div class="review-header">
+                    <div class="review-avatar">АК</div>
+                    <div>
+                        <div class="review-name">Анна Ковалёва</div>
+                        <div class="review-date">15 февраля 2026</div>
+                    </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">Заказывали кухню «Бьянка» — результат превзошёл ожидания! Замерщик приехал на следующий день, установка заняла всего 4 часа. Очень довольны качеством.</p>
+            </div>
+            <div class="review-card fade-in">
+                <div class="review-header">
+                    <div class="review-avatar">ДМ</div>
+                    <div>
+                        <div class="review-name">Дмитрий Морозов</div>
+                        <div class="review-date">8 февраля 2026</div>
+                    </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">Покупал LED-подсветку для кухни — отличное качество за свои деньги. Три режима яркости, легко устанавливается. Рекомендую!</p>
+            </div>
+            <div class="review-card fade-in">
+                <div class="review-header">
+                    <div class="review-avatar">ЕС</div>
+                    <div>
+                        <div class="review-name">Елена Смирнова</div>
+                        <div class="review-date">1 февраля 2026</div>
+                    </div>
+                </div>
+                <div class="review-stars">★★★★☆</div>
+                <p class="review-text">Выбрала коллекцию «Аврора» — смотрится великолепно. Рассрочка без переплат помогла уложиться в бюджет. Спасибо за отличный сервис!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Подпишитесь на наши акции</h2>
+        <p>Будьте первыми, кто узнает о скидках и новых коллекциях</p>
+        <form class="cta-form" onsubmit="event.preventDefault(); alert('Спасибо за подписку!')">
+            <input type="email" placeholder="Ваш email" required/>
+            <button class="btn btn-primary" type="submit">Подписаться</button>
+        </form>
+    </div>
+</section>
+
+<!-- Footer -->
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+<!-- Scroll to top -->
+<button class="scroll-top">↑</button>
+
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>
+

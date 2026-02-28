@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Каталог — МебКух</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link th:href="@{/css/style.css}" rel="stylesheet"/>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<div class="container">
+    <div class="breadcrumbs">
+        <a href="/">Главная</a> <span>›</span> Каталог
+    </div>
+    <div class="page-title-section">
+        <h1>Каталог <small>всё для кухни и дома</small></h1>
+    </div>
+    <section class="categories-section">
+        <div class="section-header"><h2 class="section-title">Основные категории</h2></div>
+        <div class="categories-grid">
+            <a href="/kitchens" class="category-card fade-in"><div class="cat-icon">🍳</div><h3>Кухни</h3><p>Гарнитуры, модули, столешницы</p></a>
+            <a href="/lighting" class="category-card fade-in"><div class="cat-icon">💡</div><h3>Освещение</h3><p>Люстры, светильники, LED</p></a>
+            <a href="#" class="category-card fade-in"><div class="cat-icon">🔥</div><h3>Бытовая техника</h3><p>Плиты, духовки, вытяжки</p></a>
+        </div>
+    </section>
+    <section class="categories-section" style="padding-top:0;">
+        <div class="section-header"><h2 class="section-title">Все разделы</h2></div>
+        <div class="small-categories" style="grid-template-columns:repeat(4,1fr);">
+            <a href="#" class="small-cat fade-in"><div class="sc-icon">🍳</div><span>Кухонные гарнитуры</span></a>
+            <a href="#" class="small-cat fade-in"><div class="sc-icon">🪨</div><span>Столешницы</span></a>
+            <a href="#" class="small-cat fade-in"><div class="sc-icon">🪑</div><span>Столы и стулья</span></a>
+            <a href="#" class="small-cat fade-in"><div class="sc-icon">🚰</div><span>Мойки</span></a>
+            <a href="#" class="small-cat fade-in"><div class="sc-icon">💡</div><span>Люстры</span></a>
+            <a href="#" class="small-cat fade-in"><div class="sc-icon">🔦</div><span>Трековые светильники</span></a>
+            <a href="#" class="small-cat fade-in"><div class="sc-icon">🌟</div><span>LED-подсветка</span></a>
+            <a href="#" class="small-cat fade-in"><div class="sc-icon">🕯️</div><span>Бра</span></a>
+            <a href="#" class="small-cat fade-in"><div class="sc-icon">🧊</div><span>Холодильники</span></a>
+            <a href="#" class="small-cat fade-in"><div class="sc-icon">🔥</div><span>Варочные панели</span></a>
+            <a href="#" class="small-cat fade-in"><div class="sc-icon">🫖</div><span>Чайники</span></a>
+            <a href="#" class="small-cat fade-in"><div class="sc-icon">🍽️</div><span>Посуда</span></a>
+        </div>
+    </section>
+    <section class="products-section">
+        <div class="section-header"><h2 class="section-title">Популярные товары</h2></div>
+        <div class="products-grid">
+            <div class="product-card fade-in">
+                <div class="product-badge"><span class="badge-hit">Хит</span></div>
+                <button class="product-favorite">🤍</button>
+                <div class="product-img" style="font-size:3.5rem;">🍳</div>
+                <div class="product-body">
+                    <div class="product-rating"><div class="stars">★★★★★</div><span class="rating-count">(98)</span></div>
+                    <div class="product-title">Кухня «Бьянка» прямая, 2.4 м</div>
+                    <div class="product-pricing"><span class="product-price">30 569 ₽</span><span class="product-old-price">38 900 ₽</span><span class="product-discount">-21%</span></div>
+                    <div class="product-actions"><button class="btn btn-primary btn-sm btn-add-cart">В корзину</button></div>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-badge"><span class="badge-sale">Акция</span></div>
+                <button class="product-favorite">🤍</button>
+                <div class="product-img" style="font-size:3.5rem;">💡</div>
+                <div class="product-body">
+                    <div class="product-rating"><div class="stars">★★★★★</div><span class="rating-count">(128)</span></div>
+                    <div class="product-title">Люстра LED «Кристалл», 3 режима</div>
+                    <div class="product-pricing"><span class="product-price">4 990 ₽</span><span class="product-old-price">6 490 ₽</span><span class="product-discount">-23%</span></div>
+                    <div class="product-actions"><button class="btn btn-primary btn-sm btn-add-cart">В корзину</button></div>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-badge"><span class="badge-new">Новинка</span></div>
+                <button class="product-favorite">🤍</button>
+                <div class="product-img" style="font-size:3.5rem;">🔥</div>
+                <div class="product-body">
+                    <div class="product-rating"><div class="stars">★★★★☆</div><span class="rating-count">(45)</span></div>
+                    <div class="product-title">Варочная панель стеклокерамика</div>
+                    <div class="product-pricing"><span class="product-price">18 900 ₽</span></div>
+                    <div class="product-actions"><button class="btn btn-primary btn-sm btn-add-cart">В корзину</button></div>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <button class="product-favorite">🤍</button>
+                <div class="product-img" style="font-size:3.5rem;">🚰</div>
+                <div class="product-body">
+                    <div class="product-rating"><div class="stars">★★★★★</div><span class="rating-count">(67)</span></div>
+                    <div class="product-title">Мойка гранитная «Франке» 78×50</div>
+                    <div class="product-pricing"><span class="product-price">8 450 ₽</span></div>
+                    <div class="product-actions"><button class="btn btn-primary btn-sm btn-add-cart">В корзину</button></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<div th:replace="~{fragments/layout :: footer}"></div>
+<button class="scroll-top">↑</button>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>
+
