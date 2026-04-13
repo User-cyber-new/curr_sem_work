@@ -1,0 +1,10 @@
+POST localhost:8080/registration/register-with-password
+Content-Type: application/json
+
+{
+    "name": "name1",
+    "surname": "surname1",
+    "password": "testpassword",
+    "email": "email2@example",
+    "telephoneNumber": "12345678902"
+}

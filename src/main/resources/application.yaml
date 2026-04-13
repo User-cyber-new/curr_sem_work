@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: mebkuch
+  datasource:
+    url: ${URL}
+    username: ${USERNAME}
+    password: ${PASSWORD}
+    hikari:
+      schema: test
