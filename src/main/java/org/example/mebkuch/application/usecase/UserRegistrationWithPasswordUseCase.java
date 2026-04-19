@@ -1,9 +1,11 @@
 package org.example.mebkuch.application.usecase;
 
 import lombok.RequiredArgsConstructor;
-import org.example.mebkuch.domain.exception.UserAlreadyExistsException;
-import org.example.mebkuch.domain.repository.IUserRepository;
+import org.example.mebkuch.api.mapper.UserDtoModelMapper;
+import org.example.mebkuch.application.dto.LoginResultRecord;
 import org.example.mebkuch.domain.models.UserModel;
+import org.example.mebkuch.domain.service.UserService;
+import org.example.mebkuch.infrastructure.security.jwt.JwtService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -11,17 +13,19 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class UserRegistrationWithPasswordUseCase {
 
-    private final IUserRepository IUserRepository;
+    private final UserService userService;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
-    public void register(UserModel userModel){
+    public LoginResultRecord register(UserModel userModel){
         String password = userModel.getPassword();
         userModel.setPassword(passwordEncoder.encode(password));
 
-        if (IUserRepository.isExistByUniqueFields(userModel)){
-            throw new UserAlreadyExistsException("ITS EXCEPTION OF STUPUD USER: User with the same unique fields already exists");
-        }
-        IUserRepository.save(userModel);
+        UserModel userModelFromMemory = userService.register(userModel);
+
+        String jwt = jwtService.generateToken(userModelFromMemory);
+
+        return new LoginResultRecord(UserDtoModelMapper.toDto(userModelFromMemory), jwt);
     }
 
 }

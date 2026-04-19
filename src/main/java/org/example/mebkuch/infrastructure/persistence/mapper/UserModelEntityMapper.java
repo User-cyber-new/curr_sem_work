@@ -6,8 +6,7 @@ import org.example.mebkuch.infrastructure.persistence.entities.UserEntity;
 public class UserModelEntityMapper {
     public static UserEntity toEntity(UserModel userModel){
         return UserEntity.builder()
-                .name(userModel.getName())
-                .surname(userModel.getSurname())
+                .fullname(userModel.getFullname())
                 .mail(userModel.getMail())
                 .telephoneNumber(userModel.getTelephoneNumber())
                 .password(userModel.getPassword())
@@ -16,10 +15,10 @@ public class UserModelEntityMapper {
 
     public static UserModel toModel(UserEntity userEntity){
         return UserModel.builder()
-                .name(userEntity.getName())
-                .surname(userEntity.getSurname())
+                .fullname(userEntity.getFullname())
                 .mail(userEntity.getMail())
                 .telephoneNumber(userEntity.getTelephoneNumber())
+                .password(userEntity.getPassword())
                 .userRole(userEntity.getUserRole())
                 .userStatus(userEntity.getUserStatus())
                 .build();

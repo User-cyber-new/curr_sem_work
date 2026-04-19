@@ -19,11 +19,8 @@ public class UserEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
 
-    @Column(name = "name")
-    String name;
-
-    @Column(name = "surname")
-    String surname;
+    @Column(name = "fullname")
+    String fullname;
 
     @Column(name = "mail", unique = true)
     String mail;

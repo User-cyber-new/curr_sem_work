@@ -7,8 +7,7 @@ public class UserDtoModelMapper {
 
     public static UserDto toDto(UserModel userModel){
         return UserDto.builder()
-                .name(userModel.getName())
-                .surname(userModel.getSurname())
+                .fullname(userModel.getFullname())
                 .email(userModel.getMail())
                 .telephoneNumber(userModel.getTelephoneNumber())
                 .build();
@@ -16,8 +15,7 @@ public class UserDtoModelMapper {
 
     public static UserModel toModel(UserDto userDto){
         return UserModel.builder()
-                .name(userDto.getName())
-                .surname(userDto.getSurname())
+                .fullname(userDto.getFullname())
                 .password(userDto.getPassword())
                 .mail(userDto.getEmail())
                 .telephoneNumber(userDto.getTelephoneNumber())

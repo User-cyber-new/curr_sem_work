@@ -333,6 +333,48 @@
 <!-- Scroll to top -->
 <button class="scroll-top">↑</button>
 
+<!-- Auth modal -->
+<div id="auth-modal" class="auth-modal" style="display:none;">
+    <div class="auth-modal-backdrop" data-auth-close></div>
+    <div class="auth-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <button type="button" class="auth-modal-close" data-auth-close aria-label="Закрыть">x</button>
+        <h2 id="auth-title">Вход в профиль</h2>
+
+        <div class="auth-mode-switch" style="display:flex;gap:8px;margin:12px 0;">
+            <button type="button" class="auth-mode-btn active" data-mode="signin">Вход</button>
+            <button type="button" class="auth-mode-btn" data-mode="signup">Регистрация</button>
+        </div>
+
+        <form class="auth-form" data-mode="signin">
+            <div class="form-row form-row-fullname" style="display:none;">
+                <label for="auth-fullname">ФИО</label>
+                <input id="auth-fullname" name="fullname" type="text" placeholder="Иван Иванов"/>
+            </div>
+            <div class="form-row">
+                <label for="auth-email">Email</label>
+                <input id="auth-email" name="email" type="email" placeholder="ivan@example.com" required/>
+            </div>
+            <div class="form-row">
+                <label for="auth-phone">Телефон</label>
+                <input id="auth-phone" name="telephoneNumber" type="tel" placeholder="+7 (900) 000-00-00" required/>
+            </div>
+            <div class="form-row">
+                <label for="auth-password">Пароль</label>
+                <input id="auth-password" name="password" type="password" minlength="6" required/>
+            </div>
+
+            <div data-auth-error style="display:none;color:#b00020;margin-bottom:8px;"></div>
+            <div data-auth-success style="display:none;color:#117a18;margin-bottom:8px;"></div>
+
+            <div class="form-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary" id="auth-submit">Войти</button>
+                <a href="/api/registration/register-with-oauth" class="btn btn-outline" id="google-oauth">Google</a>
+            </div>
+            <p class="auth-hint" style="margin-top:10px;font-size:0.85rem;color:#666;">Если вход по паролю недоступен — используйте Google OAuth или зарегистрируйтесь по паролю.</p>
+        </form>
+    </div>
+</div>
+
 <script th:src="@{/js/main.js}"></script>
 </body>
 </html>

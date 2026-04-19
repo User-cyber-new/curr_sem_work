@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Вход / Регистрация — МебКух</title>
+    <link th:href="@{/css/style.css}" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- Header -->
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<div class="container">
+    <section class="auth-section">
+        <div class="auth-card">
+            <h2 id="auth-title">Войти</h2>
+
+            <div class="auth-mode-switch" style="display:flex;gap:8px;margin-bottom:12px;">
+                <button class="auth-mode-btn active" data-mode="signin">Вход</button>
+                <button class="auth-mode-btn" data-mode="signup">Регистрация</button>
+            </div>
+
+            <form id="auth-form" data-mode="signin" class="auth-form">
+                <div class="form-row form-row-fullname" style="display:none;">
+                    <label for="fullname">ФИО</label>
+                    <input id="fullname" name="fullname" type="text" placeholder="Иван Иванов" />
+                </div>
+                <div class="form-row">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="ivan@example.com" required />
+                </div>
+                <div class="form-row">
+                    <label for="telephoneNumber">Телефон</label>
+                    <input id="telephoneNumber" name="telephoneNumber" type="tel" placeholder="+7 (900) 000-00-00" required />
+                </div>
+                <div class="form-row">
+                    <label for="password">Пароль</label>
+                    <input id="password" name="password" type="password" placeholder="••••••••" minlength="6" required />
+                </div>
+
+                <div id="auth-error" class="form-error" style="display:none;color:#b00020;margin-bottom:8px;"></div>
+                <div id="auth-success" class="form-success" style="display:none;color:#117a18;margin-bottom:8px;"></div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="auth-submit">Войти</button>
+                    <a href="/api/registration/register-with-oauth" class="btn btn-outline" id="google-oauth">Google</a>
+                </div>
+
+                <p style="margin-top:12px;font-size:0.9rem;color:#666">
+                    Нажимая "Войти" или "Зарегистрироваться", вы соглашаетесь с условиями.
+                </p>
+            </form>
+        </div>
+    </section>
+</div>
+
+<!-- Footer -->
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>
+

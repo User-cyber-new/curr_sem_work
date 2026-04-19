@@ -1,0 +1,15 @@
+package org.example.mebkuch.domain.service;
+
+import org.example.mebkuch.domain.models.UserModel;
+import org.springframework.security.core.GrantedAuthority;
+
+import java.util.List;
+
+public interface ITokenProvider {
+    String generateToken(UserModel user);
+    boolean validateToken(String token);
+    String extractEmail(String token);
+    String extractFullname(String token);
+
+    List<GrantedAuthority> extractRole(String token);
+}
