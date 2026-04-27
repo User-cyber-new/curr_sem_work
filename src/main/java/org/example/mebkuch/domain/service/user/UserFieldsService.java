@@ -1,11 +1,10 @@
-package org.example.mebkuch.domain.service;
+package org.example.mebkuch.domain.service.user;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.mebkuch.domain.exception.UserException;
-import org.example.mebkuch.domain.models.UserModel;
+import org.example.mebkuch.domain.models.user.UserModel;
 import org.example.mebkuch.domain.repository.IUserRepository;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -14,7 +13,7 @@ import java.util.Optional;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class UserService {
+public class UserFieldsService {
 
     private final IUserRepository userRepository;
 

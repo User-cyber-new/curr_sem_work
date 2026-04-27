@@ -1,12 +1,9 @@
-package org.example.mebkuch.domain.service;
+package org.example.mebkuch.domain.service.user;
 
 import lombok.RequiredArgsConstructor;
-import org.example.mebkuch.domain.exception.UserException;
-import org.example.mebkuch.domain.models.UserModel;
+import org.example.mebkuch.domain.models.user.UserModel;
 import org.example.mebkuch.domain.repository.IUserRepository;
 import org.springframework.stereotype.Service;
-
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor

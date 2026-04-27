@@ -1,7 +1,7 @@
 package org.example.mebkuch.api.mapper;
 
 import org.example.mebkuch.api.dto.UserDto;
-import org.example.mebkuch.domain.models.UserModel;
+import org.example.mebkuch.domain.models.user.UserModel;
 
 public class UserDtoModelMapper {
 

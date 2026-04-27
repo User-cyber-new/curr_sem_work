@@ -1,0 +1,37 @@
+package org.example.mebkuch.application.usecase.product.status;
+
+import lombok.RequiredArgsConstructor;
+import org.example.mebkuch.api.dto.ProductStatusDto;
+import org.example.mebkuch.domain.models.product.ProductStatusModel;
+import org.example.mebkuch.domain.service.product.ProductStatusService;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class ProductStatusQueryUseCase {
+
+    private final ProductStatusService productStatusService;
+
+
+    public ProductStatusDto getById(Long id) {
+        return mapToDto(productStatusService.getById(id));
+    }
+
+
+    public List<ProductStatusDto> getAll() {
+        return productStatusService.getAll()
+                .stream()
+                .map(this::mapToDto)
+                .toList();
+    }
+
+
+    private ProductStatusDto mapToDto(ProductStatusModel model) {
+        return ProductStatusDto.builder()
+                .id(model.getId())
+                .name(model.getName())
+                .build();
+    }
+}

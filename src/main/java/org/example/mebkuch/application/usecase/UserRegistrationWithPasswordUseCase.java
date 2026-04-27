@@ -3,8 +3,8 @@ package org.example.mebkuch.application.usecase;
 import lombok.RequiredArgsConstructor;
 import org.example.mebkuch.api.mapper.UserDtoModelMapper;
 import org.example.mebkuch.application.dto.LoginResultRecord;
-import org.example.mebkuch.domain.models.UserModel;
-import org.example.mebkuch.domain.service.UserService;
+import org.example.mebkuch.domain.models.user.UserModel;
+import org.example.mebkuch.domain.service.user.UserFieldsService;
 import org.example.mebkuch.infrastructure.security.jwt.JwtService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class UserRegistrationWithPasswordUseCase {
 
-    private final UserService userService;
+    private final UserFieldsService userFieldsService;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
 
@@ -21,7 +21,7 @@ public class UserRegistrationWithPasswordUseCase {
         String password = userModel.getPassword();
         userModel.setPassword(passwordEncoder.encode(password));
 
-        UserModel userModelFromMemory = userService.register(userModel);
+        UserModel userModelFromMemory = userFieldsService.register(userModel);
 
         String jwt = jwtService.generateToken(userModelFromMemory);
 

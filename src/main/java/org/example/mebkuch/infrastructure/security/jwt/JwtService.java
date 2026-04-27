@@ -3,7 +3,7 @@ package org.example.mebkuch.infrastructure.security.jwt;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.interfaces.DecodedJWT;
-import org.example.mebkuch.domain.models.UserModel;
+import org.example.mebkuch.domain.models.user.UserModel;
 import org.example.mebkuch.domain.service.ITokenProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Primary;

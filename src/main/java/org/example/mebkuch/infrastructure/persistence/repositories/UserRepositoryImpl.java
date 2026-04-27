@@ -2,14 +2,13 @@ package org.example.mebkuch.infrastructure.persistence.repositories;
 
 import lombok.RequiredArgsConstructor;
 import org.example.mebkuch.domain.exception.UserException;
-import org.example.mebkuch.domain.models.UserModel;
+import org.example.mebkuch.domain.models.user.UserModel;
 import org.example.mebkuch.domain.repository.IUserRepository;
 import org.example.mebkuch.infrastructure.persistence.entities.UserEntity;
 import org.example.mebkuch.infrastructure.persistence.mapper.UserModelEntityMapper;
+import org.example.mebkuch.infrastructure.persistence.repositories.datajpa.UserRepositoryJpa;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Repository;
-
-import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor

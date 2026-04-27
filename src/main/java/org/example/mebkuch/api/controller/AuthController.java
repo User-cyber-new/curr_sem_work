@@ -34,10 +34,7 @@ public class AuthController {
         log.info("сохраняю пользователя в бд");
         LoginResultRecord loginResultRecord = userAuthUseCase.loginWithGoogle(code);
 
-        ResponseCookie responseCookie = ResponseCookie.from("json-web-token", loginResultRecord.jwt())
-                .httpOnly(true)
-                .path("/")
-                .build();
+        ResponseCookie responseCookie = generateResponseCookie(loginResultRecord);
 
         return ResponseEntity.ok()
                 .header("Set-Cookie", responseCookie.toString())
@@ -50,10 +47,7 @@ public class AuthController {
 
         LoginResultRecord loginResultRecord = userAuthUseCase.loginWithUserFields(UserDtoModelMapper.toModel(userDto));
 
-        ResponseCookie responseCookie = ResponseCookie.from("json-web-token", loginResultRecord.jwt())
-                .httpOnly(true)
-                .path("/")
-                .build();
+        ResponseCookie responseCookie = generateResponseCookie(loginResultRecord);
 
         log.info(responseCookie.toString());
 
@@ -77,7 +71,26 @@ public class AuthController {
         return ResponseEntity.ok().body(userDto);
     }
 
+
+    private ResponseCookie generateResponseCookie(LoginResultRecord loginResultRecord){
+
+        // 4 дня поставил - время жизни Cookie
+        long masAgeSeconds = 60 * 60 * 24 * 4;
+
+        ResponseCookie responseCookie = ResponseCookie.from("json-web-token", loginResultRecord.jwt())
+                .httpOnly(true)
+                .path("/")
+                .maxAge(masAgeSeconds )
+                .build();
+
+        return responseCookie;
+    }
+
 }
+
+
+
+
 
 //    реализовать методы для обработки запросов на вход в систему,
 //    отправлять jwt, который глобально хранится в cookie на стороне клиента

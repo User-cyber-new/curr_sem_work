@@ -9,10 +9,10 @@ import org.example.mebkuch.api.mapper.UserDtoModelMapper;
 import org.example.mebkuch.application.dto.LoginResultRecord;
 import org.example.mebkuch.application.dto.TokenResponseDto;
 import org.example.mebkuch.domain.exception.UserException;
-import org.example.mebkuch.domain.models.UserModel;
+import org.example.mebkuch.domain.models.user.UserModel;
 import org.example.mebkuch.domain.service.ITokenProvider;
-import org.example.mebkuch.domain.service.UserGoogleService;
-import org.example.mebkuch.domain.service.UserService;
+import org.example.mebkuch.domain.service.user.UserGoogleService;
+import org.example.mebkuch.domain.service.user.UserFieldsService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
@@ -38,7 +38,7 @@ public class UserAuthUseCase {
 
     private final RestClient restClient;
     private final UserGoogleService userGoogleService;
-    private final UserService userService;
+    private final UserFieldsService userFieldsService;
     private final ITokenProvider jwtTokenService;
 
     public LoginResultRecord loginWithGoogle(String code) {
@@ -88,7 +88,7 @@ public class UserAuthUseCase {
     }
 
     public LoginResultRecord loginWithUserFields(UserModel userModel){
-        UserModel userModelFromMemory = userService
+        UserModel userModelFromMemory = userFieldsService
                 .loginInPasswordAndContactData(userModel)
                 .orElseThrow(() -> new UserException("Пользователь ввел неправильно данные"));
 

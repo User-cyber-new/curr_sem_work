@@ -1,4 +1,4 @@
-package org.example.mebkuch.domain.models;
+package org.example.mebkuch.domain.models.user;
 
 public enum UserRole {
     SUPERADMIN, ADMIN, CLIENT

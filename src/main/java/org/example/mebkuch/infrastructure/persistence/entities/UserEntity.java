@@ -2,8 +2,8 @@ package org.example.mebkuch.infrastructure.persistence.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.example.mebkuch.domain.models.UserRole;
-import org.example.mebkuch.domain.models.UserStatus;
+import org.example.mebkuch.domain.models.user.UserRole;
+import org.example.mebkuch.domain.models.user.UserStatus;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 

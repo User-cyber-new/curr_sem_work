@@ -1,4 +1,4 @@
-package org.example.mebkuch.domain.models;
+package org.example.mebkuch.domain.models.user;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

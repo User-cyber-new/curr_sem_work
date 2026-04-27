@@ -1,6 +1,6 @@
 package org.example.mebkuch.infrastructure.persistence.mapper;
 
-import org.example.mebkuch.domain.models.UserModel;
+import org.example.mebkuch.domain.models.user.UserModel;
 import org.example.mebkuch.infrastructure.persistence.entities.UserEntity;
 
 public class UserModelEntityMapper {

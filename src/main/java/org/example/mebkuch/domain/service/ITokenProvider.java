@@ -1,6 +1,6 @@
 package org.example.mebkuch.domain.service;
 
-import org.example.mebkuch.domain.models.UserModel;
+import org.example.mebkuch.domain.models.user.UserModel;
 import org.springframework.security.core.GrantedAuthority;
 
 import java.util.List;

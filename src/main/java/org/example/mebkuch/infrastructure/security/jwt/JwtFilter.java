@@ -5,6 +5,8 @@ import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
@@ -15,11 +17,12 @@ import org.springframework.web.filter.GenericFilterBean;
 import java.io.IOException;
 import java.util.List;
 
-@AllArgsConstructor
+@RequiredArgsConstructor
 @Component
+@Slf4j
 public class JwtFilter extends GenericFilterBean {
 
-    private JwtService jwtService;
+    private final JwtService jwtService;
 
     @Override
     public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain) throws IOException, ServletException {
@@ -34,7 +37,10 @@ public class JwtFilter extends GenericFilterBean {
             String email = jwtService.extractEmail(token);
             List<GrantedAuthority> roles = jwtService.extractRole(token);
 
+            log.info("ROLES:   " + roles.stream().map(auth -> auth.getAuthority()).toList());
+
             Authentication auth = new UsernamePasswordAuthenticationToken(email, null, roles);
+
             SecurityContextHolder.getContext().setAuthentication(auth);
         }
 
@@ -47,8 +53,8 @@ public class JwtFilter extends GenericFilterBean {
         if (cookies == null) return null;
 
         for (Cookie cookie: cookies){
-            if (cookie.getAttribute("json-web-token")!=null){
-                return cookie.getAttribute("json-web-token");
+            if (cookie.getName().equals("json-web-token")){
+                return cookie.getValue();
             }
         }
 

@@ -25,13 +25,24 @@ public class RegistrationController {
     public ResponseEntity<UserDto> register(@RequestBody UserDto userDto){
         LoginResultRecord loginResultRecord = userRegistrationWithPasswordUseCase.register(UserDtoModelMapper.toModel(userDto));
 
-        ResponseCookie responseCookie = ResponseCookie.from("json-web-token", loginResultRecord.jwt())
-                .path("/")
-                .httpOnly(true)
-                .build();
+        ResponseCookie responseCookie = generateResponseCookie(loginResultRecord);
 
         return ResponseEntity.ok()
                 .header("Set-Cookie", responseCookie.toString())
                 .body(loginResultRecord.userDto());
+    }
+
+    private ResponseCookie generateResponseCookie(LoginResultRecord loginResultRecord){
+
+        // 4 дня поставил - время жизни Cookie
+        long masAgeSeconds = 60 * 60 * 24 * 4;
+
+        ResponseCookie responseCookie = ResponseCookie.from("json-web-token", loginResultRecord.jwt())
+                .httpOnly(true)
+                .path("/")
+                .maxAge(masAgeSeconds )
+                .build();
+
+        return responseCookie;
     }
 }
