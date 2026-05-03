@@ -1,6 +1,6 @@
 package org.example.mebkuch.infrastructure.persistence.repositories.datajpa.product;
 
-import org.example.mebkuch.infrastructure.persistence.entities.products.ProductStatusEntity;
+import org.example.mebkuch.infrastructure.persistence.entities.reference_books.ProductStatusEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;

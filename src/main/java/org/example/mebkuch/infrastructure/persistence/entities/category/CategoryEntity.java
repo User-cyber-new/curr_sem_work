@@ -2,6 +2,8 @@ package org.example.mebkuch.infrastructure.persistence.entities.category;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.example.mebkuch.infrastructure.persistence.entities.products.ProductEntity;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,6 +28,8 @@ public class CategoryEntity {
     @ToString.Include
     private String name;
 
+    // связи
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "parent_id")
     @ToString.Exclude
@@ -37,4 +41,10 @@ public class CategoryEntity {
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
     private List<CategoryEntity> children = new ArrayList<>();
+
+    @OneToMany(mappedBy = "сategoryEntity", cascade = CascadeType.ALL)
+    @Builder.Default
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private List<ProductEntity> productEntityList = new ArrayList<>();
 }

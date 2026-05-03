@@ -1,6 +1,6 @@
 package org.example.mebkuch.api.mapper;
 
-import org.example.mebkuch.api.dto.ComponentCategoryDto;
+import org.example.mebkuch.api.dto.component.ComponentCategoryDto;
 import org.example.mebkuch.domain.models.component.ComponentCategoryModel;
 
 public class ComponentCategoryDtoModelMapper {

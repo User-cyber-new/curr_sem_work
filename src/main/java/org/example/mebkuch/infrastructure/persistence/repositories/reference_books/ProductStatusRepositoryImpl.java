@@ -1,0 +1,84 @@
+package org.example.mebkuch.infrastructure.persistence.repositories.reference_books;
+
+import lombok.RequiredArgsConstructor;
+import org.example.mebkuch.domain.exception.ProductStatusException;
+import org.example.mebkuch.domain.models.product.ProductStatusModel;
+import org.example.mebkuch.domain.repository.reference_books.IProductStatusRepository;
+import org.example.mebkuch.infrastructure.persistence.entities.reference_books.ProductStatusEntity;
+import org.example.mebkuch.infrastructure.persistence.mapper.reference_books.ProductStatusModelEntityMapper;
+import org.example.mebkuch.infrastructure.persistence.repositories.datajpa.product.ProductStatusRepositoryJpa;
+import org.springframework.context.annotation.Primary;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.Optional;
+
+@RequiredArgsConstructor
+@Repository
+@Primary
+public class ProductStatusRepositoryImpl implements IProductStatusRepository {
+
+    private final ProductStatusRepositoryJpa productStatusRepositoryJpa;
+
+    @Override
+    @Transactional
+    public ProductStatusModel save(ProductStatusModel model) {
+        ProductStatusEntity entity = productStatusRepositoryJpa.save(
+                ProductStatusModelEntityMapper.toEntity(model)
+        );
+
+        return ProductStatusModelEntityMapper.toModel(entity);
+    }
+
+
+    @Override
+    public Optional<ProductStatusModel> findById(Long id) {
+        ProductStatusEntity entity = productStatusRepositoryJpa.findById(id)
+                .orElseThrow(() ->
+                        new ProductStatusException("Статус не найден по id: " + id)
+                );
+
+        return Optional.of(ProductStatusModelEntityMapper.toModel(entity));
+    }
+
+
+    @Override
+    public Optional<ProductStatusModel> findByName(String name) {
+        Optional<ProductStatusEntity> optional = productStatusRepositoryJpa.findByName(name);
+
+        if (optional.isEmpty()){
+            return Optional.empty();
+        }
+
+        return Optional.of(ProductStatusModelEntityMapper.toModel(optional.get()));
+    }
+
+    @Override
+    public List<ProductStatusModel> findAll() {
+        return productStatusRepositoryJpa.findAll()
+                .stream()
+                .map(ProductStatusModelEntityMapper::toModel)
+                .toList();
+    }
+
+    @Override
+    @Transactional
+    public boolean deleteById(Long id) {
+        return productStatusRepositoryJpa.deleteByIdReturnCount(id) > 0;
+    }
+
+
+    @Override
+    @Transactional
+    public Optional<ProductStatusModel> updateNameById(Long id, String name) {
+        ProductStatusEntity entity = productStatusRepositoryJpa.findById(id)
+                .orElseThrow(() ->
+                        new ProductStatusException("Статус не найден по id: " + id)
+                );
+
+        entity.setName(name);
+
+        return Optional.of(ProductStatusModelEntityMapper.toModel(entity));
+    }
+}

@@ -51,7 +51,7 @@ public class JwtService implements ITokenProvider {
     public List<GrantedAuthority> extractRole(String token) {
         DecodedJWT decodedJWT = JWT.decode(token);
         String role = decodedJWT.getClaim("role").asString();
-        GrantedAuthority authority =new GrantedAuthority() {
+        GrantedAuthority authority = new GrantedAuthority() {
             @Override
             public String getAuthority() {
                 return "ROLE_" + role;

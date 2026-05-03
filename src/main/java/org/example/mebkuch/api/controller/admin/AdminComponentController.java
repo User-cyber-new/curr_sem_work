@@ -1,7 +1,7 @@
 package org.example.mebkuch.api.controller.admin;
 
 import lombok.RequiredArgsConstructor;
-import org.example.mebkuch.api.dto.ComponentDto;
+import org.example.mebkuch.api.dto.component.ComponentDto;
 import org.example.mebkuch.application.usecase.component.component.ComponentCommandUseCase;
 import org.example.mebkuch.application.usecase.component.component.ComponentQueryUseCase;
 import org.example.mebkuch.domain.models.filter.ComponentFilter;

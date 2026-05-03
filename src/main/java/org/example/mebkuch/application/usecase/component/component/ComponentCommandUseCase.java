@@ -1,7 +1,7 @@
 package org.example.mebkuch.application.usecase.component.component;
 
 import lombok.RequiredArgsConstructor;
-import org.example.mebkuch.api.dto.ComponentDto;
+import org.example.mebkuch.api.dto.component.ComponentDto;
 import org.example.mebkuch.api.mapper.ComponentDtoModelMapper;
 import org.example.mebkuch.domain.models.component.ComponentModel;
 import org.example.mebkuch.domain.service.component.ComponentService;

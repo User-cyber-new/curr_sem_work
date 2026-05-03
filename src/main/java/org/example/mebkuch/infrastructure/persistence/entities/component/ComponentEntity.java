@@ -3,6 +3,8 @@ package org.example.mebkuch.infrastructure.persistence.entities.component;
 import jakarta.persistence.*;
 import lombok.*;
 import java.math.BigDecimal;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "component")
@@ -32,4 +34,8 @@ public class ComponentEntity {
 
     @Column(precision = 10, scale = 0)
     private BigDecimal cost;
+
+    @Builder.Default
+    @OneToMany(mappedBy = "component")
+    private Set<ProductComponentEntity> products = new HashSet<>();
 }

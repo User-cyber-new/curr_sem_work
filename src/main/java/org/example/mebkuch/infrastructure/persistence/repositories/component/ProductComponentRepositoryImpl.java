@@ -1,7 +1,6 @@
 package org.example.mebkuch.infrastructure.persistence.repositories.component;
 
 import lombok.RequiredArgsConstructor;
-import org.example.mebkuch.domain.models.component.ProductComponentModel;
 import org.example.mebkuch.domain.repository.component.IProductComponentRepository;
 import org.example.mebkuch.infrastructure.persistence.repositories.datajpa.component.ProductComponentJpa;
 import org.springframework.context.annotation.Primary;
@@ -14,10 +13,10 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class ProductComponentRepositoryImpl implements IProductComponentRepository {
 
-    private final ProductComponentJpa productComponentJpa;
-
-    @Override
-    public Optional<ProductComponentModel> save(ProductComponentModel productComponentModel) {
-        return Optional.empty();
-    }
+//    private final ProductComponentJpa productComponentJpa;
+//
+//    @Override
+//    public Optional<ProductComponentModel> save(ProductComponentModel productComponentModel) {
+//        return Optional.empty();
+//    }
 }

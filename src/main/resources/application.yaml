@@ -9,6 +9,11 @@ spring:
     hikari:
       schema: test
 
+#logging:
+#  level:
+#    org.springframework.web.servlet.mvc.method.annotation: TRACE
+#    org.springframework.http.converter.json: TRACE
+
 variables:
   GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
   GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}

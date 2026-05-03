@@ -1,7 +1,7 @@
 package org.example.mebkuch.api.controller.admin;
 
 import lombok.RequiredArgsConstructor;
-import org.example.mebkuch.api.dto.CategoryDto;
+import org.example.mebkuch.api.dto.category.CategoryDto;
 import org.example.mebkuch.application.usecase.category.CategoryCommandUseCase;
 import org.example.mebkuch.application.usecase.category.CategoryQueryUseCase;
 import org.springframework.http.ResponseEntity;
