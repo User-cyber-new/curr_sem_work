@@ -18,7 +18,8 @@ public class GlobalAdviceController {
             ProductStatusException.class,
             ProductStyleException.class,
             ProductTypeException.class,
-            ComponentException.class
+            ComponentException.class,
+            ProductException.class
     })
     public ResponseEntity<ErrorMessageDto> handleDomainExceptions(RuntimeException e) {
 

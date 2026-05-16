@@ -5,6 +5,7 @@ import org.example.mebkuch.domain.models.eav.AttributeValueModel;
 import org.example.mebkuch.domain.repository.eav.IAttributeValueRepository;
 import org.example.mebkuch.infrastructure.persistence.entities.eav.AttributeValueEntity;
 import org.example.mebkuch.infrastructure.persistence.mapper.eav.AttributeValueModelEntityMapper;
+import org.example.mebkuch.infrastructure.persistence.repositories.datajpa.eav.AttributeRepositoryJpa;
 import org.example.mebkuch.infrastructure.persistence.repositories.datajpa.eav.AttributeValueRepositoryJpa;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Repository;
@@ -19,6 +20,7 @@ import java.util.Optional;
 public class AttributeValueRepositoryImpl implements IAttributeValueRepository {
 
     private final AttributeValueRepositoryJpa attributeValueRepositoryJpa;
+    private final AttributeRepositoryJpa attributeRepositoryJpa;
 
     @Override
     public Optional<AttributeValueModel> findById(Long id) {
@@ -69,7 +71,7 @@ public class AttributeValueRepositoryImpl implements IAttributeValueRepository {
     public AttributeValueModel save(AttributeValueModel value) {
         value.validate();
 
-        AttributeValueEntity entity = AttributeValueModelEntityMapper.toEntity(value);
+        AttributeValueEntity entity = AttributeValueModelEntityMapper.toEntity(value, attributeRepositoryJpa);
 
         return AttributeValueModelEntityMapper.toModel(
                 attributeValueRepositoryJpa.save(entity)
@@ -96,7 +98,7 @@ public class AttributeValueRepositoryImpl implements IAttributeValueRepository {
 
         value.validate();
 
-        AttributeValueEntity entity = AttributeValueModelEntityMapper.toEntity(value);
+        AttributeValueEntity entity = AttributeValueModelEntityMapper.toEntity(value, attributeRepositoryJpa);
 
         return AttributeValueModelEntityMapper.toModel(
                 attributeValueRepositoryJpa.save(entity)

@@ -19,7 +19,7 @@ public class ProductModel {
 
     private String name;
 
-    private String description;
+    private String description; // необаязательное поле
 
     private BigDecimal minPrice;
 
@@ -34,17 +34,24 @@ public class ProductModel {
 
     private Long productStatusId;
 
-    private Long productStyleId;
+    private Long productStyleId; //необязательное поле
 
+    // изменить здесь
     @Builder.Default
     private Set<Long> sectionIds = new HashSet<>();
 
+    //добить
     @Builder.Default
-    private List<Long> images = new ArrayList<>();
+    private List<Long> images = new ArrayList<>(); //необязательное поле
 
     @Builder.Default
-    private List<Long> components = new ArrayList<>();
+    private List<Long> components = new ArrayList<>(); // необязательное поле
+
+    //добить
+    @Builder.Default
+    private List<Long> subProducts = new ArrayList<>(); // //необязательное поле
+
 
     @Builder.Default
-    private List<Long> subProducts = new ArrayList<>();
+    private List<Long> atributeValues = new ArrayList<>(); // необязательное поле
 }

@@ -1,6 +1,6 @@
 package org.example.mebkuch.domain.repository.reference_books;
 
-import org.example.mebkuch.domain.models.product.ProductStyleModel;
+import org.example.mebkuch.domain.models.reference_book.ProductStyleModel;
 
 import java.util.List;
 import java.util.Optional;

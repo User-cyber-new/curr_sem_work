@@ -47,4 +47,7 @@ public class ProductDto {
 
     @Builder.Default
     private List<Long> subProducts = new ArrayList<>();
+
+    @Builder.Default
+    private List<Long> attributeValues = new ArrayList<>();
 }

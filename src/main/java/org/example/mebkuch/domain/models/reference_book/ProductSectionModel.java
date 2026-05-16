@@ -1,4 +1,4 @@
-package org.example.mebkuch.domain.models.product;
+package org.example.mebkuch.domain.models.reference_book;
 
 import lombok.*;
 

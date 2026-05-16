@@ -3,6 +3,7 @@ package org.example.mebkuch.infrastructure.persistence.repositories.eav;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.example.mebkuch.domain.models.filter.AttributeFilter;
 import org.example.mebkuch.domain.repository.eav.IProductAttributeFilterRepository;
 import org.springframework.context.annotation.Primary;
@@ -12,6 +13,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 // добить реализацию
 
+@Slf4j
 @Repository
 @Primary
 @RequiredArgsConstructor
@@ -43,7 +45,10 @@ public class ProductAttributeFilterRepositoryImpl implements IProductAttributeFi
             List<String> inner = new ArrayList<>();
 
             String attrParam = "attrId" + i;
+            log.info("aтрибутный id:  " + filter.getAttributeId());
             params.put(attrParam, filter.getAttributeId());
+            log.info("значение из мапы: " + params.get(attrParam) + " сам ключ: " + attrParam);
+
 
             // TEXT
             if (filter.getValueText() != null) {
@@ -102,21 +107,26 @@ public class ProductAttributeFilterRepositoryImpl implements IProductAttributeFi
 
         sql.append(String.join(" AND ", orGroups));
 
-        sql.append("""
-            GROUP BY pfi.product_id
-            HAVING COUNT(DISTINCT pfi.attribute_id) = :filterCount
-        """);
-
-        params.put("filterCount", filters.size());
+//        sql.append("""
+//            GROUP BY pfi.product_id
+//            HAVING COUNT(DISTINCT pfi.attribute_id) = :filterCount
+//        """);
+//
+//        params.put("filterCount", filters.size());
 
         Query query = entityManager.createNativeQuery(sql.toString());
 
+        // роверка самой строки запроса:
+        log.info(sql.toString());
+
+        log.info("мапа с параметрами: " + params.toString());
+
         params.forEach(query::setParameter);
 
-        List<Number> result = query.getResultList();
+        List<Long> result = query.getResultList();
 
-        return result.stream()
-                .map(Number::longValue)
-                .collect(Collectors.toSet());
+        log.info(result.toString());
+
+        return result.stream().collect(Collectors.toSet());
     }
 }

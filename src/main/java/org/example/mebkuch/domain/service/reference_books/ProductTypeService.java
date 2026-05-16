@@ -2,7 +2,7 @@ package org.example.mebkuch.domain.service.reference_books;
 
 import lombok.RequiredArgsConstructor;
 import org.example.mebkuch.domain.exception.ProductTypeException;
-import org.example.mebkuch.domain.models.product.ProductTypeModel;
+import org.example.mebkuch.domain.models.reference_book.ProductTypeModel;
 import org.example.mebkuch.domain.repository.reference_books.IProductTypeRepository;
 import org.springframework.stereotype.Service;
 
@@ -67,4 +67,7 @@ public class ProductTypeService {
             throw new ProductTypeException("Type not found with id: " + id);
         }
     }
+
+
+
 }

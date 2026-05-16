@@ -1,6 +1,7 @@
 package org.example.mebkuch.domain.service.eav;
 
 import lombok.RequiredArgsConstructor;
+import org.example.mebkuch.domain.exception.ProductException;
 import org.example.mebkuch.domain.models.eav.AttributeModel;
 import org.example.mebkuch.domain.repository.eav.IAttributeRepository;
 import org.springframework.stereotype.Service;
@@ -15,12 +16,9 @@ public class AttributeService {
 
     public AttributeModel create(AttributeModel attribute) {
 
-        if (attribute.getId() != null) {
-            throw new IllegalArgumentException("New attribute must not have id");
-        }
 
         if (attributeRepository.existsByName(attribute.getName())) {
-            throw new IllegalStateException("Attribute with this name already exists");
+            throw new ProductException("Attribute with this name already exists");
         }
 
         return attributeRepository.save(attribute);
@@ -29,14 +27,14 @@ public class AttributeService {
     public AttributeModel update(AttributeModel attribute) {
 
         if (attribute.getId() == null) {
-            throw new IllegalArgumentException("Attribute id is required for update");
+            throw new ProductException("Attribute id is required for update");
         }
 
         // Проверка уникальности имени (если меняется)
         attributeRepository.findByName(attribute.getName())
                 .ifPresent(existing -> {
                     if (!existing.getId().equals(attribute.getId())) {
-                        throw new IllegalStateException("Attribute name already in use");
+                        throw new ProductException("Attribute name already in use");
                     }
                 });
 
@@ -49,7 +47,7 @@ public class AttributeService {
 
     public AttributeModel getById(Long id) {
         return attributeRepository.findById(id)
-                .orElseThrow(() -> new IllegalStateException("Attribute not found"));
+                .orElseThrow(() -> new ProductException("Attribute not found"));
     }
 
     public List<AttributeModel> getAll() {

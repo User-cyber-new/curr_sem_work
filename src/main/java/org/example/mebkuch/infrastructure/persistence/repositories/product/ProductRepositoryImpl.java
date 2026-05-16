@@ -5,15 +5,25 @@ import jakarta.persistence.criteria.Join;
 import jakarta.persistence.criteria.JoinType;
 import jakarta.persistence.criteria.Predicate;
 import lombok.RequiredArgsConstructor;
+import org.example.mebkuch.domain.exception.ComponentException;
+import org.example.mebkuch.domain.exception.ProductException;
+import org.example.mebkuch.domain.exception.ProductStyleException;
 import org.example.mebkuch.domain.models.filter.ComponentFilter;
 import org.example.mebkuch.domain.models.filter.ProductFilter;
+import org.example.mebkuch.domain.models.product.ProductExtraFieldsModel;
 import org.example.mebkuch.domain.models.product.ProductModel;
 import org.example.mebkuch.domain.repository.product.IProductRepository;
 import org.example.mebkuch.infrastructure.persistence.entities.component.ComponentEntity;
 import org.example.mebkuch.infrastructure.persistence.entities.component.ProductComponentEntity;
+import org.example.mebkuch.infrastructure.persistence.entities.component.ProductComponentId;
+import org.example.mebkuch.infrastructure.persistence.entities.eav.AttributeValueEntity;
 import org.example.mebkuch.infrastructure.persistence.entities.products.ProductEntity;
+import org.example.mebkuch.infrastructure.persistence.entities.reference_books.ProductStyleEntity;
 import org.example.mebkuch.infrastructure.persistence.mapper.product.ProductModelEntityMapper;
+import org.example.mebkuch.infrastructure.persistence.repositories.datajpa.component.ComponentRepositoryJpa;
+import org.example.mebkuch.infrastructure.persistence.repositories.datajpa.eav.AttributeValueRepositoryJpa;
 import org.example.mebkuch.infrastructure.persistence.repositories.datajpa.product.ProductRepositoryJpa;
+import org.example.mebkuch.infrastructure.persistence.repositories.datajpa.product.ProductStyleRepositoryJpa;
 import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -42,6 +52,9 @@ import java.util.Set;
 public class ProductRepositoryImpl implements IProductRepository {
 
     private final ProductRepositoryJpa productRepositoryJpa;
+    private final ProductStyleRepositoryJpa productStyleRepositoryJpa;
+    private final ComponentRepositoryJpa componentRepositoryJpa;
+    private final AttributeValueRepositoryJpa attributeValueRepositoryJpa;
 
     @Override
     public Optional<ProductModel> findById(Long id) {
@@ -65,7 +78,59 @@ public class ProductRepositoryImpl implements IProductRepository {
         return true;
     }
 
+    @Override
+    @Transactional
+    public Optional<ProductModel> update(Long id, ProductExtraFieldsModel model) {
+        ProductEntity productEntity = productRepositoryJpa.findById(id)
+                .orElseThrow(() -> new ProductException("продукт не найден"));
 
+        if (model.getDescription() != null && !model.getDescription().isBlank()) {
+            productEntity.setDescription(model.getDescription());
+        }
+
+        if (model.getProductStyleId() != null) {
+            ProductStyleEntity style = productStyleRepositoryJpa.findById(model.getProductStyleId())
+                    .orElseThrow(() -> new ProductStyleException("такого стиля не существует"));
+            productEntity.setProductStyleEntity(style);
+        }
+
+        // Обработка компонентов
+        if (model.getComponents() != null) {
+            for (Long componentId : model.getComponents()) {
+                ComponentEntity componentEntity = componentRepositoryJpa.findById(componentId)
+                        .orElseThrow(() -> new ComponentException("такого компонента не существует"));
+
+                // Ищем существующий компонент в коллекции
+                ProductComponentEntity existing = productEntity.getProductComponentEntities().stream()
+                        .filter(pce -> pce.getComponent().equals(componentEntity))
+                        .findFirst()
+                        .orElse(null);
+
+                if (existing != null) {
+                    existing.setQuantity(existing.getQuantity() + 1);
+                } else {
+                    // Создаём новый
+                    ProductComponentEntity newPce = ProductComponentEntity.builder()
+                            .id(new ProductComponentId(productEntity.getId(), componentEntity.getId()))
+                            .product(productEntity)
+                            .component(componentEntity)
+                            .quantity(1L)
+                            .build();
+                    productEntity.getProductComponentEntities().add(newPce);
+                }
+            }
+        }
+
+        if (model.getAttributeValues() != null && !model.getAttributeValues().isEmpty()) {
+            for (Long attrValueId : model.getAttributeValues()) {
+                AttributeValueEntity attrValue = attributeValueRepositoryJpa.findById(attrValueId)
+                        .orElseThrow(() -> new ProductException("такого атрибута с указанным значением не существует"));
+                productEntity.getAttributeValues().add(attrValue);
+            }
+        }
+
+        return Optional.of(ProductModelEntityMapper.toModel(productEntity));
+    }
 
     @Override
     public boolean existsById(Long id) {
@@ -74,7 +139,9 @@ public class ProductRepositoryImpl implements IProductRepository {
 
     @Override
     public Page<ProductModel> getProductsByFilter(ProductFilter filter, Pageable pageable) {
-        Specification<ProductEntity> spec = getFullSpecification(filter);
+        Specification<ProductEntity> spec = Specification.unrestricted();
+
+        spec = getFullSpecification(filter, spec);
 
         return productRepositoryJpa.findAll(spec, pageable)
                 .map(ProductModelEntityMapper::toModel);
@@ -90,15 +157,13 @@ public class ProductRepositoryImpl implements IProductRepository {
         Specification<ProductEntity> spec = Specification
                 .where((root, query, cb) -> root.get("id").in(ids));
 
-        spec = spec.and(getFullSpecification(filter));
+        getFullSpecification(filter, spec);
 
         return productRepositoryJpa.findAll(spec, pageable)
                 .map(ProductModelEntityMapper::toModel);
     }
 
-    private Specification<ProductEntity> getFullSpecification(ProductFilter filter) {
-
-        Specification<ProductEntity> spec = Specification.unrestricted();
+    private Specification<ProductEntity> getFullSpecification(ProductFilter filter, Specification spec) {
 
         //  name
         if (filter.getName() != null && !filter.getName().isBlank()) {
@@ -206,7 +271,6 @@ public class ProductRepositoryImpl implements IProductRepository {
                 return cb.and(predicates.toArray(new Predicate[0]));
             });
         }
-
         return spec;
     }
 

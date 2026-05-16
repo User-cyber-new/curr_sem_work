@@ -2,7 +2,9 @@ package org.example.mebkuch.application.usecase.product;
 
 import lombok.RequiredArgsConstructor;
 import org.example.mebkuch.api.dto.product.ProductDto;
+import org.example.mebkuch.api.dto.product.ProductExtraFieldsDto;
 import org.example.mebkuch.api.mapper.ProductDtoModelMapper;
+import org.example.mebkuch.api.mapper.ProductExtraFieldsDtoModelMapper;
 import org.example.mebkuch.domain.models.filter.ProductFilter;
 import org.example.mebkuch.domain.models.product.ProductModel;
 import org.example.mebkuch.domain.service.product.ProductService;
@@ -16,24 +18,20 @@ public class ProductUseCase {
 
     private final ProductService productService;
 
-    // =========================================================
     // SEARCH
-    // =========================================================
 
     public Page<ProductDto> getProducts(ProductFilter productFilter, Pageable pageable) {
         Page<ProductModel> productModel = productService.getProducts(productFilter, pageable);
         return productModel.map(ProductDtoModelMapper::toDto);
     }
 
-    // =========================================================
+    public void addExtraFields(Long productId, ProductExtraFieldsDto productExtraFieldsDto){
+        productService.addExtraFields(productId, ProductExtraFieldsDtoModelMapper.toModel(productExtraFieldsDto));
+    }
+
     // CRUD
-    // =========================================================
 
     public ProductDto create(ProductDto dto) {
-
-        if (dto.getId() != null) {
-            throw new IllegalArgumentException("New product must not have id");
-        }
 
         ProductModel saved = productService.create(
                 ProductDtoModelMapper.toModel(dto)

@@ -2,6 +2,7 @@ package org.example.mebkuch.domain.service.product;
 
 import lombok.RequiredArgsConstructor;
 
+import org.example.mebkuch.domain.exception.ProductException;
 import org.example.mebkuch.domain.models.eav.AttributeValueModel;
 import org.example.mebkuch.domain.models.product.ProductModel;
 import org.example.mebkuch.domain.repository.eav.IAttributeValueRepository;
@@ -84,7 +85,7 @@ public class ProductAttributeService {
         }
     }
 
-
+    @Transactional
     public void rebuildIndex(Long productId) {
 
         ProductModel product = getProductOrThrow(productId);
@@ -110,11 +111,11 @@ public class ProductAttributeService {
     // HELPERS
     private ProductModel getProductOrThrow(Long id) {
         return productRepository.findById(id)
-                .orElseThrow(() -> new IllegalStateException("Product not found"));
+                .orElseThrow(() -> new ProductException("Product not found"));
     }
 
     private AttributeValueModel getValueOrThrow(Long id) {
         return attributeValueRepository.findById(id)
-                .orElseThrow(() -> new IllegalStateException("Attribute value not found"));
+                .orElseThrow(() -> new ProductException("Attribute value not found"));
     }
 }

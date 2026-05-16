@@ -2,7 +2,7 @@ package org.example.mebkuch.application.usecase.reference_books.status;
 
 import lombok.RequiredArgsConstructor;
 import org.example.mebkuch.api.dto.reference_books.ProductStatusDto;
-import org.example.mebkuch.domain.models.product.ProductStatusModel;
+import org.example.mebkuch.domain.models.reference_book.ProductStatusModel;
 import org.example.mebkuch.domain.service.reference_books.ProductStatusService;
 import org.springframework.stereotype.Service;
 

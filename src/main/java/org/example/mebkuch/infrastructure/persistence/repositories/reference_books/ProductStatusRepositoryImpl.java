@@ -2,7 +2,7 @@ package org.example.mebkuch.infrastructure.persistence.repositories.reference_bo
 
 import lombok.RequiredArgsConstructor;
 import org.example.mebkuch.domain.exception.ProductStatusException;
-import org.example.mebkuch.domain.models.product.ProductStatusModel;
+import org.example.mebkuch.domain.models.reference_book.ProductStatusModel;
 import org.example.mebkuch.domain.repository.reference_books.IProductStatusRepository;
 import org.example.mebkuch.infrastructure.persistence.entities.reference_books.ProductStatusEntity;
 import org.example.mebkuch.infrastructure.persistence.mapper.reference_books.ProductStatusModelEntityMapper;

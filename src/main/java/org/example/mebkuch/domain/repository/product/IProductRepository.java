@@ -1,6 +1,7 @@
 package org.example.mebkuch.domain.repository.product;
 
 import org.example.mebkuch.domain.models.filter.ProductFilter;
+import org.example.mebkuch.domain.models.product.ProductExtraFieldsModel;
 import org.example.mebkuch.domain.models.product.ProductModel;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -17,7 +18,7 @@ public interface IProductRepository {
 
     boolean deleteById(Long id);
 
-//    Optional<ProductModel> update(ProductModel productModel);
+    Optional<ProductModel> update(Long id, ProductExtraFieldsModel productExtraFieldsModel);
     boolean existsById(Long id);
 
     Page<ProductModel> getProductsByFilter(ProductFilter productFilter, Pageable pageable);

@@ -1,4 +1,4 @@
-package org.example.mebkuch.domain.models.product;
+package org.example.mebkuch.domain.models.reference_book;
 
 import lombok.*;
 
@@ -7,10 +7,9 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class ProductTypeModel {
+public class ProductStatusModel {
 
     private Long id;
     private String name;
-    private Boolean hasComponents;
 
 }

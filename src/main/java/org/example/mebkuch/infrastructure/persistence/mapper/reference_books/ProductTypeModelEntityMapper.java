@@ -1,6 +1,6 @@
 package org.example.mebkuch.infrastructure.persistence.mapper.reference_books;
 
-import org.example.mebkuch.domain.models.product.ProductTypeModel;
+import org.example.mebkuch.domain.models.reference_book.ProductTypeModel;
 import org.example.mebkuch.infrastructure.persistence.entities.reference_books.ProductTypeEntity;
 
 public class ProductTypeModelEntityMapper {

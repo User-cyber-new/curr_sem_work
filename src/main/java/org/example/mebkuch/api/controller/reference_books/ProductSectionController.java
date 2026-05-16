@@ -2,8 +2,14 @@ package org.example.mebkuch.api.controller.reference_books;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.example.mebkuch.api.dto.product.ProductDto;
 import org.example.mebkuch.api.dto.reference_books.ProductSectionDto;
 import org.example.mebkuch.application.usecase.reference_books.section.ProductSectionQueryUseCase;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,10 +31,11 @@ public class ProductSectionController {
         return ResponseEntity.ok().body(productSectionDtoList);
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<ProductSectionDto> getProductSectionById(@PathVariable Long id){
-        ProductSectionDto productSectionDto = productSectionQueryUseCase.getById(id);
-
-        return ResponseEntity.ok().body(productSectionDto);
+    @GetMapping("/{sectionId}")
+    public Page<ProductDto> getProductsBySection(@PathVariable("sectionId") Long sectionId,
+                                                 @ParameterObject
+                                                 @PageableDefault(size = 20, sort = "id", direction = Sort.Direction.DESC)
+                                                 Pageable pageable){
+        return productSectionQueryUseCase.getProductsBySection(sectionId, pageable);
     }
 }

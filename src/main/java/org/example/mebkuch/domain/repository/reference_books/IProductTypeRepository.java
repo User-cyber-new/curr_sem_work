@@ -1,6 +1,6 @@
 package org.example.mebkuch.domain.repository.reference_books;
 
-import org.example.mebkuch.domain.models.product.ProductTypeModel;
+import org.example.mebkuch.domain.models.reference_book.ProductTypeModel;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;

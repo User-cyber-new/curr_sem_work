@@ -1,9 +1,15 @@
 package org.example.mebkuch.api.controller.admin.reference_books;
 
 import lombok.RequiredArgsConstructor;
+import org.example.mebkuch.api.dto.product.ProductDto;
 import org.example.mebkuch.api.dto.reference_books.ProductSectionDto;
 import org.example.mebkuch.application.usecase.reference_books.section.ProductSectionCommandUseCase;
 import org.example.mebkuch.application.usecase.reference_books.section.ProductSectionQueryUseCase;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -43,11 +49,23 @@ public class AdminProductSectionController {
         return ResponseEntity.ok().body(productSectionDtoList);
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<ProductSectionDto> getProductSectionById(@PathVariable Long id){
-        ProductSectionDto productSectionDto = productSectionQueryUseCase.getById(id);
+    // MANY_TO_MANY
+    @GetMapping("/{sectionId}")
+    public Page<ProductDto> getProductsBySection(@PathVariable("sectionId") Long sectionId,
+                                                 @ParameterObject
+                                                 @PageableDefault(size = 20, sort = "id", direction = Sort.Direction.DESC)
+                                                 Pageable pageable){
+        return productSectionQueryUseCase.getProductsBySection(sectionId, pageable);
+    }
 
-        return ResponseEntity.ok().body(productSectionDto);
+    @PostMapping("/product-to/{sectionId}")
+    public void addProductToSection(Long sectionId, Long productId){
+        productSectionCommandUseCase.addProductToSection(sectionId, productId);
+    }
+
+    @DeleteMapping("{sectionId}/{productId}")
+    public void removeProductFromSection(Long sectionId, Long productId) {
+        productSectionCommandUseCase.removeProductFromSection(sectionId, productId);
     }
 
 }

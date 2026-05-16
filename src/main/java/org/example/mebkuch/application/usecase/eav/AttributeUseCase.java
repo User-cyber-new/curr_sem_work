@@ -52,7 +52,6 @@ public class AttributeUseCase {
 
     private AttributeModel toModel(AttributeDto dto) {
         return AttributeModel.builder()
-                .id(dto.getId())
                 .name(dto.getName())
                 .type(dto.getType())
                 .build();

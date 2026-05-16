@@ -20,9 +20,6 @@ public class AttributeValueService {
 
     public AttributeValueModel create(AttributeValueModel value) {
 
-        if (value.getId() != null) {
-            throw new IllegalArgumentException("New value must not have id");
-        }
 
         AttributeModel attribute = getAttributeOrThrow(value.getAttributeId());
 

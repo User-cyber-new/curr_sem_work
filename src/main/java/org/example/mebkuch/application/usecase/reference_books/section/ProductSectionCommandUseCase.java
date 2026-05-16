@@ -2,7 +2,7 @@ package org.example.mebkuch.application.usecase.reference_books.section;
 
 import lombok.RequiredArgsConstructor;
 import org.example.mebkuch.api.dto.reference_books.ProductSectionDto;
-import org.example.mebkuch.domain.models.product.ProductSectionModel;
+import org.example.mebkuch.domain.models.reference_book.ProductSectionModel;
 import org.example.mebkuch.domain.service.reference_books.ProductSectionService;
 import org.springframework.stereotype.Service;
 
@@ -31,6 +31,16 @@ public class ProductSectionCommandUseCase {
 
     public void deleteProductSection(Long id) {
         productSectionService.delete(id);
+    }
+
+    //  MANY TO MANY
+
+    public void addProductToSection(Long sectionId, Long productId) {
+        productSectionService.addProductToSection(sectionId, productId);
+    }
+
+    public void removeProductFromSection(Long sectionId, Long productId) {
+        productSectionService.removeProductFromSection(sectionId, productId);
     }
 
 

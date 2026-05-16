@@ -21,6 +21,7 @@ public class ProductDtoModelMapper {
                 .images(productModel.getImages())
                 .components(productModel.getComponents())
                 .subProducts(productModel.getSubProducts())
+                .attributeValues(productModel.getAtributeValues())
                 .build();
     }
 
@@ -36,7 +37,7 @@ public class ProductDtoModelMapper {
                 .description(dto.getDescription())
                 .minPrice(dto.getMinPrice())
                 .discount(dto.getDiscount())
-                .createdAt(dto.getCreatedAt()) // ⚠ см. ниже
+                .createdAt(dto.getCreatedAt()) 
                 .categoryId(dto.getCategoryId())
                 .productTypeId(dto.getProductTypeId())
                 .productStatusId(dto.getProductStatusId())

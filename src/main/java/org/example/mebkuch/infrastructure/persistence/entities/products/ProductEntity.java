@@ -85,7 +85,7 @@ public class ProductEntity {
 
     @Builder.Default
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<ProductComponentEntity> components = new HashSet<>();
+    private Set<ProductComponentEntity> productComponentEntities = new HashSet<>();
 
     @Builder.Default
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)

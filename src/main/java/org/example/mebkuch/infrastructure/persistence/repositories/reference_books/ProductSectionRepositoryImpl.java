@@ -1,75 +1,121 @@
 package org.example.mebkuch.infrastructure.persistence.repositories.reference_books;
 
 import lombok.RequiredArgsConstructor;
+import org.example.mebkuch.domain.exception.ProductException;
 import org.example.mebkuch.domain.exception.ProductSectionException;
-import org.example.mebkuch.domain.models.product.ProductSectionModel;
+import org.example.mebkuch.domain.models.product.ProductModel;
+import org.example.mebkuch.domain.models.reference_book.ProductSectionModel;
 import org.example.mebkuch.domain.repository.reference_books.IProductSectionRepository;
+import org.example.mebkuch.infrastructure.persistence.entities.products.ProductEntity;
 import org.example.mebkuch.infrastructure.persistence.entities.reference_books.ProductSectionEntity;
+import org.example.mebkuch.infrastructure.persistence.mapper.product.ProductModelEntityMapper;
 import org.example.mebkuch.infrastructure.persistence.mapper.reference_books.ProductSectionModelEntityMapper;
+import org.example.mebkuch.infrastructure.persistence.repositories.datajpa.product.ProductRepositoryJpa;
 import org.example.mebkuch.infrastructure.persistence.repositories.datajpa.product.ProductSectionRepositoryJpa;
 import org.springframework.context.annotation.Primary;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
-
-@RequiredArgsConstructor
 @Repository
 @Primary
+@RequiredArgsConstructor
 public class ProductSectionRepositoryImpl implements IProductSectionRepository {
 
     private final ProductSectionRepositoryJpa productSectionRepositoryJpa;
+    private final ProductRepositoryJpa productRepositoryJpa;
 
     @Override
     @Transactional
-    public ProductSectionModel save(ProductSectionModel productSectionModel) {
-        ProductSectionEntity productSectionEntity = productSectionRepositoryJpa.save(ProductSectionModelEntityMapper.toEntity(productSectionModel));
+    public ProductSectionModel save(ProductSectionModel model) {
 
-        return ProductSectionModelEntityMapper.toModel(productSectionEntity);
+        ProductSectionEntity entity = ProductSectionModelEntityMapper.toEntity(model);
+
+        ProductSectionEntity saved = productSectionRepositoryJpa.save(entity);
+
+        return ProductSectionModelEntityMapper.toModel(saved);
     }
 
     @Override
     public Optional<ProductSectionModel> findById(Long id) {
-        ProductSectionEntity productSectionEntity = productSectionRepositoryJpa.findById(id)
-                .orElseThrow(() -> new ProductSectionException("данной секции по такому id не существует"));
-
-        return Optional.of(ProductSectionModelEntityMapper.toModel(productSectionEntity));
+        return productSectionRepositoryJpa.findById(id)
+                .map(ProductSectionModelEntityMapper::toModel);
     }
 
     @Override
     public Optional<ProductSectionModel> findByName(String name) {
-        Optional<ProductSectionEntity> productSectionEntityOptional = productSectionRepositoryJpa.findByName(name);
-
-        if (productSectionEntityOptional.isEmpty()){
-            return Optional.empty();
-        }
-
-        return Optional.of(ProductSectionModelEntityMapper.toModel(productSectionEntityOptional.get()));
+        return productSectionRepositoryJpa.findByName(name)
+                .map(ProductSectionModelEntityMapper::toModel);
     }
 
     @Override
     public List<ProductSectionModel> findAll() {
-        List<ProductSectionEntity> productSectionEntities = productSectionRepositoryJpa.findAll();
-
-        return productSectionEntities.stream().map(ProductSectionModelEntityMapper::toModel).toList();
+        return productSectionRepositoryJpa.findAll()
+                .stream()
+                .map(ProductSectionModelEntityMapper::toModel)
+                .toList();
     }
 
     @Override
     @Transactional
     public boolean deleteById(Long id) {
-        return productSectionRepositoryJpa.deleteByIdReturnCount(id) > 0;
+        if (!productSectionRepositoryJpa.existsById(id)) {
+            return false;
+        }
+
+        productSectionRepositoryJpa.deleteById(id);
+        return true;
     }
 
     @Override
     @Transactional
     public Optional<ProductSectionModel> updateNameById(Long id, String name) {
-        ProductSectionEntity productSectionEntity = productSectionRepositoryJpa
-                .findById(id)
-                .orElseThrow(() -> new ProductSectionException("данная секция не найдена по этому id"));
 
-        productSectionEntity.setName(name);
+        ProductSectionEntity entity = productSectionRepositoryJpa.findById(id)
+                .orElseThrow(() -> new ProductSectionException("Section not found"));
 
-        return Optional.of(ProductSectionModelEntityMapper.toModel(productSectionEntity));
+        entity.setName(name);
+
+        return Optional.of(ProductSectionModelEntityMapper.toModel(entity));
+    }
+
+    @Transactional
+    @Override
+    public void addProductToSection(Long sectionId, Long productId) {
+
+        ProductEntity product = productRepositoryJpa.findById(productId)
+                .orElseThrow(() -> new ProductException("Product not found"));
+
+        ProductSectionEntity section = productSectionRepositoryJpa.findById(sectionId)
+                .orElseThrow(() -> new ProductSectionException("Section not found"));
+
+        product.getSections().add(section);
+    }
+
+
+    @Transactional
+    @Override
+    public void removeProductFromSection(Long sectionId, Long productId) {
+
+        ProductEntity product = productRepositoryJpa.findById(productId)
+                .orElseThrow(() -> new ProductException("Product not found"));
+
+        ProductSectionEntity section = productSectionRepositoryJpa.findById(sectionId)
+                .orElseThrow(() -> new ProductSectionException("Section not found"));
+
+        product.getSections().remove(section);
+    }
+
+    @Override
+    public Page<ProductModel> getProductsBySection(Long sectionId, Pageable pageable) {
+
+        if (!productSectionRepositoryJpa.existsById(sectionId)) {
+            throw new ProductSectionException("Section not found");
+        }
+
+        return productRepositoryJpa.findAllBySectionId(sectionId, pageable).map(ProductModelEntityMapper::toModel);
     }
 }

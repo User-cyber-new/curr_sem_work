@@ -2,7 +2,7 @@ package org.example.mebkuch.domain.service.reference_books;
 
 import lombok.RequiredArgsConstructor;
 import org.example.mebkuch.domain.exception.ProductStyleException;
-import org.example.mebkuch.domain.models.product.ProductStyleModel;
+import org.example.mebkuch.domain.models.reference_book.ProductStyleModel;
 import org.example.mebkuch.domain.repository.reference_books.IProductStyleRepository;
 import org.springframework.stereotype.Service;
 
