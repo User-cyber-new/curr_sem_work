@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/admin/product")
+@RequestMapping("/api/product")
 @RequiredArgsConstructor
 @Slf4j
 public class ProductController {
@@ -33,6 +33,11 @@ public class ProductController {
         log.info("FILTER: " + filter.toString());
         log.info("PAGEABLE: {}", pageable);
         return productUseCase.getProducts(filter, pageable);
+    }
+
+    @GetMapping("/{id}")
+    public ProductDto getById(@PathVariable Long id) {
+        return productUseCase.getById(id);
     }
 
 }
